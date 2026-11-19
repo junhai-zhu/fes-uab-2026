@@ -11,6 +11,17 @@
 # Cas límit: '0' és una mesura vàlida.
 tensions = ["3.3", "avaria", "0"]
 # TODO: escriu el bucle i el tractament de ValueError.
+import math
+from pathlib import Path
+from tempfile import TemporaryDirectory
+def mostrar_tensions(tensions):
+    for text in tensions:
+        try:
+            tensio = float(text)
+        except ValueError:
+            print("Tensió incorrecta")
+        else:
+            print(tensio)
 
 # Exercici 2 - Bàsic. Humitat amb contracte
 # Defineix validar_humitat(text) que retorni un float finit dins [0, 100].
