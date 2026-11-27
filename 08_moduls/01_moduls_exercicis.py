@@ -48,7 +48,6 @@ from sensors import mitjana
 mitjanes = {}
 for identificador, lectures in dades.items():
     mitjanes[identificador] = mitjana(lectures)
-print(mitjanes)
 
 # Exercici 4 - Repte opcional. Un programa reutilitzable
 # Defineix informe_sensor(nom, lectures) que retorni un diccionari amb
@@ -66,6 +65,9 @@ def informe_sensor(nom, lectures):
 informe1 = informe_sensor("T1", [20.0, 22.0])
 informe2 = informe_sensor("T0", [])
 def main():
+    print(temperatures_kelvin, tensions_v)
     print(informe1, informe2)
+    print(mitjanes)
+
 if __name__ == "__main__":
     main()

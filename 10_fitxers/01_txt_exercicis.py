@@ -3,7 +3,8 @@
 # Treballa amb rutes rebudes per paràmetre i encoding="utf-8".
 # Fes les proves dins de TemporaryDirectory per conservar les dades existents.
 ###
-
+from pathlib import Path
+from tempfile import TemporaryDirectory
 # Exercici 1 - Bàsic - Desar un missatge
 # Implementa desar_missatge(ruta, missatge) i llegir_missatge(ruta).
 # Escriu tot el missatge amb mode w i recupera'l amb read().
@@ -11,6 +12,15 @@
 # llegir_missatge ha de retornar el mateix text amb el salt final.
 # Cas límit, el missatge "" es recupera com "".
 missatge_inicial = "Sensor de tensió actiu\n"
+
+def desar_missatge(ruta, missatge):
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write(missatge)
+
+def llegir_missatge(ruta):
+    with open(ruta, "r", encoding="utf-8") as f:
+        return f.read()
+
 
 # Exercici 2 - Bàsic - Comptar lectures
 # Implementa comptar_lectures(ruta). Compta les línies que no queden buides
