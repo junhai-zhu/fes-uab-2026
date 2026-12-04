@@ -29,6 +29,11 @@ def llegir_missatge(ruta):
 # Un fitxer buit ha de donar 0. Si falta, propaga FileNotFoundError.
 contingut_registre = "20.0\n\n21.5\n   \n"
 
+def comptar_lectures(ruta):
+    with open(ruta, "r", encoding="utf-8") as f:
+        return sum(1 for linia in f if linia.strip())
+
+
 # Exercici 3 - Intermedi - Recuperar valors vàlids
 # Implementa llegir_valides(ruta). Converteix cada línia no buida amb float.
 # Si una línia genera ValueError, ignora-la i continua amb la següent.
@@ -36,6 +41,17 @@ contingut_registre = "20.0\n\n21.5\n   \n"
 # Entrada, "20.0\nerror\n\n22.0\n". Sortida, [20.0, 22.0].
 # Cas límit, totes les línies invàlides o buides han de retornar [].
 contingut_amb_error = "20.0\nerror\n\n22.0\n"
+
+def llegir_valides(ruta):
+    valors = []
+    with open(ruta, "r", encoding="utf-8") as f:
+        for linia in f:
+            if linia.strip():
+                try:
+                    valors.append(float(linia.strip()))
+                except ValueError:
+                    continue
+    return valors
 
 # Exercici 4 - Repte opcional - Registre acumulatiu
 # Implementa afegir_esdeveniment(ruta, missatge) amb mode a.
@@ -45,3 +61,37 @@ contingut_amb_error = "20.0\nerror\n\n22.0\n"
 # la lectura completa ha de donar "Inici\nAturada\n".
 # Repetir "Inici" ha d'afegir una tercera línia, conservant les dues anteriors.
 esdeveniments = ["Inici", "Aturada"]
+
+def afegir_esdeveniment(ruta, missatge):
+    with open(ruta, "a", encoding="utf-8") as f:
+        f.write(missatge + "\n")
+        
+def main():
+    with TemporaryDirectory() as carpeta:
+        ruta = Path(carpeta) / "prova.txt"
+        desar_missatge(ruta, missatge_inicial)
+        print(repr(llegir_missatge(ruta)))  # 'Sensor de tensió actiu\n'
+        desar_missatge(ruta, "")
+        print(repr(llegir_missatge(ruta)))  # ''
+
+        desar_missatge(ruta, contingut_registre)
+        print(comptar_lectures(ruta))  # 2
+        desar_missatge(ruta, "")
+        print(comptar_lectures(ruta))  # 0
+        try:
+            comptar_lectures(Path(carpeta) / "absent.txt")
+        except FileNotFoundError:
+            print("S'ha propagat FileNotFoundError")
+
+        desar_missatge(ruta, contingut_amb_error)
+        print(llegir_valides(ruta))  # [20.0, 22.0]
+        desar_missatge(ruta, "error\n\n")
+        print(llegir_valides(ruta))  # []
+
+        registre = Path(carpeta) / "esdeveniments.txt"
+        afegir_esdeveniment(registre, esdeveniments[0])
+        afegir_esdeveniment(registre, esdeveniments[1])
+        print(repr(llegir_missatge(registre)))
+
+if __name__ == "__main__":
+    main()
